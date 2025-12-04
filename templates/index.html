@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Weather App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="app-title">🌤️ Weather App</h1>
+            <p class="app-subtitle">Get real-time weather updates for any city worldwide</p>
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section">
+            <div class="search-container">
+                <input id="cityInput" type="text" class="search-input" placeholder="Enter city name (e.g., Mumbai, Delhi, London)" />
+                <button id="searchBtn" class="btn btn-primary">
+                    🔍 Search Weather
+                </button>
+                <button id="toggleUnits" class="btn btn-secondary">°C</button>
+            </div>
+        </div>
+
+        <!-- Loading -->
+        <div id="loading" class="loading">
+            <div class="spinner"></div>
+            <div>Getting weather data...</div>
+        </div>
+
+        <!-- Error Alert -->
+        <div id="error" class="alert alert-danger hidden"></div>
+
+        <!-- Main Content -->
+        <div id="mainContent" class="hidden">
+            <!-- Current Weather -->
+            <div class="main-weather fade-in">
+                <div class="weather-main">
+                    <div class="weather-info">
+                        <h2 id="locationName"></h2>
+                        <div id="weatherDesc" class="weather-desc"></div>
+                        <div class="weather-details">
+                            <div class="detail-item">
+                                <span id="humidity" class="detail-value">--</span>
+                                <div class="detail-label">💧 Humidity</div>
+                            </div>
+                            <div class="detail-item">
+                                <span id="windSpeed" class="detail-value">--</span>
+                                <div class="detail-label">💨 Wind Speed</div>
+                            </div>
+                            <div class="detail-item">
+                                <span id="feelsLike" class="detail-value">--</span>
+                                <div class="detail-label">🌡️ Feels Like</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="temp-display">
+                        <span class="weather-icon">🌤️</span>
+                        <div id="tempNow" class="current-temp"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hourly Forecast -->
+            <div class="forecast-section">
+                <h3 class="section-title">📊 Hourly Forecast</h3>
+                <div class="hourly-container">
+                    <div id="hourly" class="hourly-scroll"></div>
+                </div>
+            </div>
+
+            <!-- Daily Forecast -->
+            <div class="forecast-section">
+                <h3 class="section-title">📅 5-Day Forecast</h3>
+                <div id="daily" class="daily-grid"></div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-main">
+                💻 Designed and Developed with ❤️ by <strong>Vicky Narvare</strong>
+            </div>
+            <div class="footer-sub">
+                © 2025 All rights reserved. | Weather data powered by OpenWeatherMap
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>
